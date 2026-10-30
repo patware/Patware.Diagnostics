@@ -18,7 +18,7 @@ operations. An optional lookup returning null does not establish success.
 
 Service registration describes how a component should be supplied. For example,
 `AddSingleton<IService, Service>()` registers an implementation; it does not
-construct that implementation. Registration failures are not event 504.
+construct that implementation. Registration failures are not event [504](../events/Event_504.md).
 
 Building the service provider can validate dependency graphs and scope rules.
 Container validation failures are a separate phase from the explicit resolution
@@ -26,7 +26,7 @@ attempts demonstrated here.
 
 Resolution asks the provider for an instance. `GetRequiredService<T>()` can fail
 because a registration is missing, a dependency cannot be supplied, or a
-constructor or factory throws. Event 504 describes the failed request; it does
+constructor or factory throws. Event [504](../events/Event_504.md) describes the failed request; it does
 not necessarily identify the innermost component responsible for the failure.
 
 `AddApplicationEvents()` does not automatically intercept dependency injection
@@ -97,17 +97,17 @@ a successful resolution.
 
 ## Outcomes and filtering
 
-An observed attempt that supplies the component has the sequence 115 → 116.
-An observed resolution failure has the sequence 115 → 504. These are alternative
+An observed attempt that supplies the component has the sequence [115](../events/Event_115.md) → [116](../events/Event_116.md).
+An observed resolution failure has the sequence [115](../events/Event_115.md) → [504](../events/Event_504.md). These are alternative
 outcomes, not a sequence of all three events. Event methods do not enforce order,
 deduplicate records, or emit outcomes automatically.
 
 Cancellation is excluded from the failure catch. Cancellation or process termination
-can leave a beginning event without an outcome. Missing 116 or 504 is therefore a
+can leave a beginning event without an outcome. Missing [116](../events/Event_116.md) or [504](../events/Event_504.md) is therefore a
 reason to investigate, not proof that the requested component was unavailable.
 
 Logging filters can also hide records: a Warning minimum level excludes Information
-events 115 and 116 while retaining 504. Interpret incomplete sequences in the context
+events [115](../events/Event_115.md) and [116](../events/Event_116.md) while retaining [504](../events/Event_504.md). Interpret incomplete sequences in the context
 of the configured filters and logging delivery.
 
 ## Correlation and exception details
@@ -126,7 +126,7 @@ The sample passes null to the Warning event and logs the original exception
 separately at Debug with the same identifier. Debug details appear only when
 enabled by logging configuration. Exceptions can contain sensitive information;
 enable them only for appropriate logging destinations. Alternatively, pass the
-original exception directly to 504 when suitable. Do not manufacture exceptions
+original exception directly to [504](../events/Event_504.md) when suitable. Do not manufacture exceptions
 solely for logging.
 
 ## SampleConsole walkthrough
@@ -141,10 +141,10 @@ dotnet run --project ./SampleApplications/SampleConsole -- `
 ```
 
 This option deliberately skips registration of `IReportFormatterSample`.
-Program emits 115 before `GetRequiredService<IReportFormatterSample>()`. The request
-fails, emits 504 instead of 116, and exits with code 1. With Warning logging enabled, the failure is
+Program emits [115](../events/Event_115.md) before `GetRequiredService<IReportFormatterSample>()`. The request
+fails, emits [504](../events/Event_504.md) instead of [116](../events/Event_116.md), and exits with code 1. With Warning logging enabled, the failure is
 visible even though the host has not started. Application lifecycle events
-101–104 are not expected from this path because `host.StartAsync()` is not reached.
+[101](../events/Event_101.md)–[104](../events/Event_104.md) are not expected from this path because `host.StartAsync()` is not reached.
 Other diagnostics, including configuration-loading records, may precede this attempt.
 
 The option is read once before registration. Restart the application to change
@@ -157,11 +157,11 @@ dotnet run --project ./SampleApplications/SampleConsole
 ```
 
 With the option absent or false, `IReportFormatterSample` is registered. Program
-emits 115 and then 116 for its successful resolution before starting the host.
+emits [115](../events/Event_115.md) and then [116](../events/Event_116.md) for its successful resolution before starting the host.
 The application starts normally. Press **G** to generate a report.
 
 `ReportFormatterSample` requests `IReportFormatter`, which is intentionally
-unregistered. It emits 115 and then 504, omits 116, and returns
+unregistered. It emits [115](../events/Event_115.md) and then [504](../events/Event_504.md), omits [116](../events/Event_116.md), and returns
 `Basic report: Sample data`. Each press
 performs a new attempt with a new identifier. The sample currently has no
 concrete `IReportFormatter` implementation and therefore demonstrates the failed
@@ -171,9 +171,9 @@ With Information logging enabled, expect these dependency sequences:
 
 | Scenario | Sequence | Application policy |
 | --- | --- | --- |
-| Normal startup | 115 → 116 | Start the host. |
-| Startup failure option enabled | 115 → 504 | Exit with code 1 before host startup. |
-| Press G after normal startup | 115 → 504 | Return the basic report and continue running. |
+| Normal startup | [115](../events/Event_115.md) → [116](../events/Event_116.md) | Start the host. |
+| Startup failure option enabled | [115](../events/Event_115.md) → [504](../events/Event_504.md) | Exit with code 1 before host startup. |
+| Press G after normal startup | [115](../events/Event_115.md) → [504](../events/Event_504.md) | Return the basic report and continue running. |
 
 ## Application policy and related events
 
@@ -187,13 +187,13 @@ flowchart TD
     policy --> fallback["Report example: return basic report"]
 ```
 
-The catalog declares the beginning/completion relationship between 115 and 116,
-with 504 as the failure outcome. Fallback and shutdown branches illustrate
+The catalog declares the beginning/completion relationship between [115](../events/Event_115.md) and [116](../events/Event_116.md),
+with [504](../events/Event_504.md) as the failure outcome. Fallback and shutdown branches illustrate
 application policy; they are not additional catalog lifecycle transitions.
 These event methods do not resolve components, select a fallback, or stop the application.
 
 Neither sample path automatically emits
-[401 — Application_InDegradedMode](../events/Event_401.md). Emit 401 only when
+[401 — Application_InDegradedMode](../events/Event_401.md). Emit [401](../events/Event_401.md) only when
 application policy determines that functionality is actually reduced. A later
 successful resolution does not automatically justify
 [204 — Application_InNormalMode](../events/Event_204.md); that event reports an

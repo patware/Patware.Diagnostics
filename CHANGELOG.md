@@ -13,6 +13,8 @@ published releases are identified by package and release date below.
 - Configuration-loading event demonstrations in SampleConsole and contract
   tests covering event identity, structured properties, filtering, and
   independent attempts.
+- RunExternalAsync overloads for operations returning Task without a result,
+  preserving correlation, caller cancellation, and cooperative timeout behavior.
 
 ### Changed
 
