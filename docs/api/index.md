@@ -10,5 +10,8 @@ documentation comments.
 - [Console formatting](xref:Patware.Diagnostics.ApplicationEvents.Hosting.Formatting):
   configuration for event-aware console output.
 
+For practical examples of the four external-operation overloads, see
+[Choosing a RunExternalAsync overload](../architecture/EXTERNAL-OPERATIONS.md#choosing-an-overload).
+
 For event identities, expected sequences, and operational guidance,
 see the [Events section](../events/index.md).
