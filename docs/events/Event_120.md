@@ -13,8 +13,8 @@ Reports that a configuration candidate was successfully obtained for validation\
 | Category | [Configuration](Category_Configuration.md) |
 | Event class | LowLevel |
 | Log level | Information |
-| Status | Proposed |
-| Introduced | Unpublished |
+| Status | Stable |
+| Introduced | 0.0.12 |
 
 ## Usage
 

@@ -157,7 +157,7 @@ public readonly struct ApplicationEvents
             "Obtain this event group through a logger's Application property.");
 
     /// <summary>
-    /// Indicates that application initialization is beginning.
+    /// Event 101 — Indicates that application initialization is beginning.
     /// </summary>
     /// <remarks>
     /// <para>Emit immediately before beginning application initialization.</para>
@@ -188,7 +188,7 @@ public readonly struct ApplicationEvents
     }
 
     /// <summary>
-    /// Indicates that application initialization completed successfully and the application is ready to begin its intended work.
+    /// Event 102 — Indicates that application initialization completed successfully and the application is ready to begin its intended work.
     /// </summary>
     /// <param name="totalMilliseconds">The elapsed time, in milliseconds, from the beginning of application initialization until startup completes.</param>
     /// <remarks>
@@ -225,7 +225,7 @@ public readonly struct ApplicationEvents
     }
 
     /// <summary>
-    /// Indicates that application shutdown is beginning.
+    /// Event 103 — Indicates that application shutdown is beginning.
     /// </summary>
     /// <param name="reason">A non-sensitive description of the shutdown cause, or &apos;Unknown&apos; when the cause is unavailable.</param>
     /// <remarks>
@@ -261,7 +261,7 @@ public readonly struct ApplicationEvents
     }
 
     /// <summary>
-    /// Indicates that application shutdown cleanup has completed.
+    /// Event 104 — Indicates that application shutdown cleanup has completed.
     /// </summary>
     /// <remarks>
     /// <para>Emit after application shutdown cleanup completes, while logging remains available.</para>
@@ -292,7 +292,7 @@ public readonly struct ApplicationEvents
     }
 
     /// <summary>
-    /// Indicates that the application has recovered from degraded operation.
+    /// Event 204 — Indicates that the application has recovered from degraded operation.
     /// </summary>
     /// <remarks>
     /// <para>Emit when the application leaves degraded mode after all conditions causing reduced functionality have cleared.</para>
@@ -323,7 +323,7 @@ public readonly struct ApplicationEvents
     }
 
     /// <summary>
-    /// Indicates that a recoverable problem has reduced application functionality while allowing operation to continue.
+    /// Event 401 — Indicates that a recoverable problem has reduced application functionality while allowing operation to continue.
     /// </summary>
     /// <param name="reason">A non-sensitive description of the condition and its effect on application functionality.</param>
     /// <remarks>
@@ -356,7 +356,7 @@ public readonly struct ApplicationEvents
     }
 
     /// <summary>
-    /// Reports an unrecoverable exception at an application boundary.
+    /// Event 701 — Reports an unrecoverable exception at an application boundary.
     /// </summary>
     /// <param name="exception">The exception that reached the application boundary and prevents normal operation from continuing.</param>
     /// <remarks>
@@ -483,7 +483,7 @@ public readonly struct ConfigurationEvents
             "Obtain this event group through a logger's Configuration property.");
 
     /// <summary>
-    /// Reports that an attempt to obtain a configuration candidate is beginning.
+    /// Event 109 — Reports that an attempt to obtain a configuration candidate is beginning.
     /// </summary>
     /// <param name="configurationName">The non-sensitive logical name of the configuration being loaded.</param>
     /// <param name="sourceName">The non-sensitive logical source name. Do not include credentials, connection strings, or sensitive paths or addresses.</param>
@@ -510,7 +510,7 @@ public readonly struct ConfigurationEvents
     /// Possible failure outcome:
     /// <see cref="Patware.Diagnostics.ApplicationEvents.ConfigurationEvents.LoadFailed">501 — Configuration_LoadFailed</see>.
     /// </para>
-    /// <para>Status: Proposed. Introduced: Unpublished.</para>
+    /// <para>Status: Stable. Introduced: 0.0.12.</para>
     /// </remarks>
     /// <exception cref="InvalidOperationException">
     /// This group was default-initialized rather than obtained through
@@ -522,7 +522,7 @@ public readonly struct ConfigurationEvents
     }
 
     /// <summary>
-    /// Indicates that validation of a candidate configuration is beginning.
+    /// Event 110 — Indicates that validation of a candidate configuration is beginning.
     /// </summary>
     /// <param name="configurationName">The non-sensitive logical name of the configuration being validated.</param>
     /// <param name="validationId">The unique identifier for this validation attempt, shared by its detail and outcome events.</param>
@@ -559,7 +559,7 @@ public readonly struct ConfigurationEvents
     }
 
     /// <summary>
-    /// Indicates that a setting passed all checks applicable to that setting in this attempt.
+    /// Event 111 — Indicates that a setting passed all checks applicable to that setting in this attempt.
     /// </summary>
     /// <param name="configurationName">The logical configuration name used by the beginning event.</param>
     /// <param name="validationId">The identifier of the validation attempt containing this result.</param>
@@ -583,7 +583,7 @@ public readonly struct ConfigurationEvents
     }
 
     /// <summary>
-    /// Indicates that a candidate configuration passed all required validation checks.
+    /// Event 112 — Indicates that a candidate configuration passed all required validation checks.
     /// </summary>
     /// <param name="configurationName">The logical configuration name used by the beginning event.</param>
     /// <param name="validationId">The identifier of the successfully completed validation attempt.</param>
@@ -615,7 +615,7 @@ public readonly struct ConfigurationEvents
     }
 
     /// <summary>
-    /// Reports that a configuration candidate was successfully obtained for validation.
+    /// Event 120 — Reports that a configuration candidate was successfully obtained for validation.
     /// </summary>
     /// <param name="configurationName">The non-sensitive logical name of the configuration being loaded.</param>
     /// <param name="sourceName">The non-sensitive logical source name. Do not include credentials, connection strings, or sensitive paths or addresses.</param>
@@ -638,7 +638,7 @@ public readonly struct ConfigurationEvents
     /// Corresponding beginning:
     /// <see cref="Patware.Diagnostics.ApplicationEvents.ConfigurationEvents.Loading">109 — Configuration_Loading</see>.
     /// </para>
-    /// <para>Status: Proposed. Introduced: Unpublished.</para>
+    /// <para>Status: Stable. Introduced: 0.0.12.</para>
     /// </remarks>
     /// <exception cref="InvalidOperationException">
     /// This group was default-initialized rather than obtained through
@@ -650,7 +650,7 @@ public readonly struct ConfigurationEvents
     }
 
     /// <summary>
-    /// Reports that an attempt to load configuration failed before a candidate could be obtained for validation.
+    /// Event 501 — Reports that an attempt to load configuration failed before a candidate could be obtained for validation.
     /// </summary>
     /// <param name="configurationName">The non-sensitive logical name of the configuration being loaded.</param>
     /// <param name="sourceName">The non-sensitive logical source name. Do not include credentials, connection strings, or sensitive paths or addresses.</param>
@@ -692,7 +692,7 @@ public readonly struct ConfigurationEvents
     }
 
     /// <summary>
-    /// Indicates that a candidate configuration setting failed a validation rule.
+    /// Event 506 — Indicates that a candidate configuration setting failed a validation rule.
     /// </summary>
     /// <param name="configurationName">The logical configuration name used by the beginning event.</param>
     /// <param name="validationId">The identifier of the validation attempt containing this result.</param>
@@ -718,7 +718,7 @@ public readonly struct ConfigurationEvents
     }
 
     /// <summary>
-    /// Indicates that validation concluded that a candidate configuration is invalid.
+    /// Event 507 — Indicates that validation concluded that a candidate configuration is invalid.
     /// </summary>
     /// <param name="configurationName">The logical configuration name used by the beginning event.</param>
     /// <param name="validationId">The identifier of the validation attempt that rejected the candidate.</param>
@@ -861,7 +861,7 @@ public readonly struct DependencyEvents
             "Obtain this event group through a logger's Dependency property.");
 
     /// <summary>
-    /// Indicates that an attempt to obtain a requested application component is beginning.
+    /// Event 115 — Indicates that an attempt to obtain a requested application component is beginning.
     /// </summary>
     /// <param name="dependencyName">The non-sensitive logical name of the component being resolved.</param>
     /// <param name="operationName">The non-sensitive logical operation requiring the component.</param>
@@ -899,7 +899,7 @@ public readonly struct DependencyEvents
     }
 
     /// <summary>
-    /// Indicates that the requested application component was supplied successfully.
+    /// Event 116 — Indicates that the requested application component was supplied successfully.
     /// </summary>
     /// <param name="dependencyName">The logical component name used by the beginning event.</param>
     /// <param name="operationName">The logical operation name used by the beginning event.</param>
@@ -933,7 +933,7 @@ public readonly struct DependencyEvents
     }
 
     /// <summary>
-    /// Reports that an attempt to locate, load, or construct a requested application component failed.
+    /// Event 504 — Reports that an attempt to locate, load, or construct a requested application component failed.
     /// </summary>
     /// <param name="dependencyName">The non-sensitive logical name of the component being resolved.</param>
     /// <param name="operationName">The non-sensitive logical operation requiring the component.</param>
@@ -1042,7 +1042,7 @@ public readonly struct DiagnosticsEvents
             "Obtain this event group through a logger's Diagnostics property.");
 
     /// <summary>
-    /// Emits the traditional teapot novelty event.
+    /// Event 418 — Emits the traditional teapot novelty event.
     /// </summary>
     /// <remarks>
     /// <para>Emit when application code explicitly requests the teapot Easter egg.</para>
@@ -1052,7 +1052,7 @@ public readonly struct DiagnosticsEvents
     /// <para>This is an application log event, not an HTTP response. Calling it does not set an HTTP status code.</para>
     /// <para>The method emits one record per explicit call. It does not run automatically during startup or health checks.</para>
     /// <para>No administrator intervention is required. Coffee remains unavailable.</para>
-    /// <para>Status: Proposed. Introduced: Unpublished.</para>
+    /// <para>Status: Stable. Introduced: 0.0.12.</para>
     /// </remarks>
     /// <exception cref="InvalidOperationException">
     /// This group was default-initialized rather than obtained through
@@ -1115,7 +1115,7 @@ public readonly struct ExternalEvents
             "Obtain this event group through a logger's External property.");
 
     /// <summary>
-    /// Indicates that an explicit attempt to establish a connection to an external dependency is beginning.
+    /// Event 201 — Indicates that an explicit attempt to establish a connection to an external dependency is beginning.
     /// </summary>
     /// <param name="externalName">The logical dependency name, without credentials or sensitive addresses.</param>
     /// <param name="operationName">The logical name of the explicit connection operation.</param>
@@ -1167,7 +1167,7 @@ public readonly struct ExternalEvents
     }
 
     /// <summary>
-    /// Indicates that an explicit connection operation completed successfully according to the observed API&apos;s contract.
+    /// Event 202 — Indicates that an explicit connection operation completed successfully according to the observed API&apos;s contract.
     /// </summary>
     /// <param name="externalName">The logical dependency name used by the beginning event.</param>
     /// <param name="operationName">The logical connection operation name used by the beginning event.</param>
@@ -1201,7 +1201,7 @@ public readonly struct ExternalEvents
     }
 
     /// <summary>
-    /// Indicates that an individual external operation attempt is beginning.
+    /// Event 203 — Indicates that an individual external operation attempt is beginning.
     /// </summary>
     /// <param name="externalName">The logical dependency name, without credentials or request-specific data.</param>
     /// <param name="operationName">The logical name of the external operation.</param>
@@ -1252,7 +1252,7 @@ public readonly struct ExternalEvents
     }
 
     /// <summary>
-    /// Indicates that an external operation delegate returned normally.
+    /// Event 214 — Indicates that an external operation delegate returned normally.
     /// </summary>
     /// <param name="externalName">The logical dependency name, without credentials or request-specific data.</param>
     /// <param name="operationName">The logical name of the external operation.</param>
@@ -1285,7 +1285,7 @@ public readonly struct ExternalEvents
     }
 
     /// <summary>
-    /// Reports that an external dependency rejected authentication for an operation attempt.
+    /// Event 502 — Reports that an external dependency rejected authentication for an operation attempt.
     /// </summary>
     /// <param name="externalName">The logical dependency name, without credentials or request-specific data.</param>
     /// <param name="operationName">The logical name of the operation whose authentication was rejected.</param>
@@ -1328,7 +1328,7 @@ public readonly struct ExternalEvents
     }
 
     /// <summary>
-    /// Reports that an external dependency denied permission to perform an operation attempt.
+    /// Event 503 — Reports that an external dependency denied permission to perform an operation attempt.
     /// </summary>
     /// <param name="externalName">The logical dependency name, without credentials or request-specific data.</param>
     /// <param name="operationName">The logical name of the operation whose permission was denied.</param>
@@ -1372,7 +1372,7 @@ public readonly struct ExternalEvents
     }
 
     /// <summary>
-    /// Reports an external operation attempt that failed to complete within its timeout budget.
+    /// Event 601 — Reports an external operation attempt that failed to complete within its timeout budget.
     /// </summary>
     /// <param name="externalName">The logical name of the external dependency, without credentials or request-specific data.</param>
     /// <param name="operationName">The logical name of the operation that timed out.</param>
@@ -1421,7 +1421,7 @@ public readonly struct ExternalEvents
     }
 
     /// <summary>
-    /// Reports that an external dependency could not serve an operation because of an observed availability failure.
+    /// Event 602 — Reports that an external dependency could not serve an operation because of an observed availability failure.
     /// </summary>
     /// <param name="externalName">The logical name of the dependency, without credentials or request-specific data.</param>
     /// <param name="operationName">The logical name of the operation the dependency could not serve.</param>

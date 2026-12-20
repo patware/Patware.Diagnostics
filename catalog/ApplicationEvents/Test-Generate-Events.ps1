@@ -78,6 +78,12 @@ Assert-Condition ((Get-FileHash $sourceApi).Hash -eq (Get-FileHash $fixtureApi).
 
 $fixtureCatalogPath = Join-Path $fixtureCatalogDirectory 'events.json'
 $fixtureCatalog = Get-Content -LiteralPath $fixtureCatalogPath -Raw | ConvertFrom-Json -AsHashtable
+foreach ($event in $fixtureCatalog.Ids.Values) {
+  if ($event.Status -eq 'Retired') { continue }
+  $summary = [System.Security.SecurityElement]::Escape($event.Summary)
+  Assert-Contains $fixtureApi "/// Event $($event.EventId) — $summary"
+}
+
 $fixtureCatalog.Categories.Empty = @{ Name = 'Empty'; Summary = 'No events yet.' }
 $fixtureCatalog.Categories.Historical = @{ Name = 'Historical'; Summary = 'Retired events only.' }
 $fixtureCatalog.Ids.'799' = @{
