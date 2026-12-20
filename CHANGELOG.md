@@ -3,11 +3,11 @@
 User-visible changes are recorded here. `VERSION` is the current build version;
 published releases are identified by package and release date below.
 
-## 0.0.12 - Unpublished
+## 0.0.12 - 2026-12-19
 
 ### Added
 
-- Events 109, `Configuration_Loading`, and 120, `Configuration_Loaded`,
+- Events 109 `Configuration_Loading` and 120 `Configuration_Loaded`
   describing the beginning and successful completion of configuration-loading
   attempts, correlated with existing failure event 501 through `LoadId`.
 - Configuration-loading event demonstrations in SampleConsole and contract
@@ -15,6 +15,7 @@ published releases are identified by package and release date below.
   independent attempts.
 - RunExternalAsync overloads for operations returning Task without a result,
   preserving correlation, caller cancellation, and cooperative timeout behavior.
+- Event 418 `Diagnostics_ImaTeapot` because I'm softy.
 
 ### Changed
 

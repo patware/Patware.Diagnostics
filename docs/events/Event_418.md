@@ -13,8 +13,8 @@ Emits the traditional teapot novelty event\.
 | Category | [Diagnostics](Category_Diagnostics.md) |
 | Event class | RecoverableWarning |
 | Log level | Information |
-| Status | Proposed |
-| Introduced | Unpublished |
+| Status | Stable |
+| Introduced | 0.0.12 |
 
 ## Usage
 
